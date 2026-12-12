@@ -1,7 +1,57 @@
 package Warcaby;
 
-public class Board {
-  public void printa() {
-    System.out.println("aa"); // sasadasdasdasdasdasd
+public class Board 
+{
+  Field[][] fields = new Field[8][8]; //macierz 8x8 na pola
+  public Board()
+  {
+    initializeFields();
+    initializePieces();
+  }
+
+  public void initializeFields()
+  {
+    for(int i=0; i<8; i=i+1)
+    {
+      for(int j=0; j<8; j=j+1)
+      {
+        //Jesli suma numeru kolumny i wiersza jest parzysta - pole jest czarne, jesli nie - biale
+        if((i+j) % 2 == 0)
+        {
+          fields[i][j] = new Field(Color.BLACK);
+        }
+        
+        else
+        {
+          fields[i][j] = new Field(Color.WHITE);
+        }
+      }
+    }
+  }
+
+  //ustawiamy pionki na startowych polach
+  public void initializePieces()
+  {
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 8; j++)
+        {
+            if (fields[i][j].getColor() == Color.BLACK)
+            {
+                fields[i][j].setPiece(new Piece(Color.BLACK));
+            }
+
+            if (fields[7 - i][j].getColor() == Color.BLACK)
+            {
+                fields[7 - i][j].setPiece(new Piece(Color.WHITE));
+            }
+        }
+    }
+  }
+
+  //zwracamy pole
+  public Field getField(int row, int col)
+  {
+    return fields[row][col];
   }
 }
