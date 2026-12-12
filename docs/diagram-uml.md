@@ -13,8 +13,6 @@ classDiagram
     }
 
     class Field {
-        -int row
-        -int column
         -Piece piece
         +Field(int row, int column)
         +getPiece() Piece
