@@ -8,11 +8,11 @@ public class Main {
    * Głowna metoda uruchomienia aplikacji.
    */
   public static void main(String[] args) {
-    Board board = new Board();
+    Game game = new Game();
 
-    System.out.println("Rozpoczyna: " + board.getCurrentTurn());
+    System.out.println("Rozpoczyna: " + game.getCurrentTurn());
     board.switchTurn();
-    System.out.println("Następny ruch wykonuje: " + board.getCurrentTurn());
+    System.out.println("Następny ruch wykonuje: " + game.getCurrentTurn());
     //
   }
 }

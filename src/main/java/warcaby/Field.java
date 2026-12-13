@@ -19,10 +19,6 @@ public class Field {
     this.piece = piece;
   }
 
-  public boolean isEmpty() {
-    return this.piece == null;
-  }
-
   //funkcja pomocnicza w przyszlosci do GUI
   public Color getColor() {
     return color;
