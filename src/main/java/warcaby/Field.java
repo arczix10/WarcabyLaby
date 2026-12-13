@@ -7,20 +7,24 @@ public class Field {
   private final Color color;
   private Piece piece = null;
 
-  public Field(Color color) {
+  public Field(Color color) 
+  {
     this.color = color;
   }
 
-  public Piece getPiece() {
+  public Piece getPiece() 
+  {
     return piece;
   }
 
-  public void setPiece(Piece piece) {
+  public void setPiece(Piece piece) 
+  {
     this.piece = piece;
   }
 
   //funkcja pomocnicza w przyszlosci do GUI
-  public Color getColor() {
+  public Color getColor() 
+  {
     return color;
   }
 }

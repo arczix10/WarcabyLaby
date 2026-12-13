@@ -2,11 +2,18 @@ package warcaby;
 
 public class GameController 
 {
-    //Game game;
+    Game game;
     MoveValidator validator;
 
-    public Boolean makeMove()
+    public Boolean makeMove(Move move, Color color)
     {
-        return validator.isValidMove();
+            if(validator.isValidMove(game.getBoard(), move, color))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
     }
 }
