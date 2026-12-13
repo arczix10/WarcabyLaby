@@ -7,6 +7,9 @@ public class Board {
   Field[][] fields = new Field[8][8]; //macierz 8x8 na pola
   private Color currentTurn; // kolor gracza ktorego jest tura
 
+  /**
+   * Konstruktor.
+   */
   public Board() {
     initializeFields();
     initializePieces();
@@ -51,10 +54,16 @@ public class Board {
     return fields[row][col];
   }
 
+  /**
+   * Zwraca kolor obecnego posiadacza tury.
+   */
   public Color getCurrentTurn() {
     return currentTurn;
   }
 
+  /**
+   * Zmiana posiadacza ruchu (zmiana koloru).
+   */
   public void switchTurn() {
     if (this.currentTurn == Color.WHITE) {
       this.currentTurn = Color.BLACK;
@@ -63,6 +72,6 @@ public class Board {
 
     }
   }
-};
+}
 
 
