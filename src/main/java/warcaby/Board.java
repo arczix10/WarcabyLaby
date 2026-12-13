@@ -5,10 +5,15 @@ package warcaby;
  */
 public class Board {
   Field[][] fields = new Field[8][8]; //macierz 8x8 na pola
+  private Color currentTurn; // kolor gracza ktorego jest tura
 
+  /**
+   * Konstruktor.
+   */
   public Board() {
     initializeFields();
     initializePieces();
+    this.currentTurn = Color.WHITE;
   }
 
   /**
@@ -48,4 +53,25 @@ public class Board {
   public Field getField(int row, int col) {
     return fields[row][col];
   }
+
+  /**
+   * Zwraca kolor obecnego posiadacza tury.
+   */
+  public Color getCurrentTurn() {
+    return currentTurn;
+  }
+
+  /**
+   * Zmiana posiadacza ruchu (zmiana koloru).
+   */
+  public void switchTurn() {
+    if (this.currentTurn == Color.WHITE) {
+      this.currentTurn = Color.BLACK;
+    } else {
+      this.currentTurn = Color.WHITE;
+
+    }
+  }
 }
+
+
