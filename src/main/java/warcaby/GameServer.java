@@ -1,10 +1,9 @@
 package warcaby;
 
-public class GameServer 
-{
-    GameController controller;
-    public void start()
-    {
-        //
-    }
+public class GameServer {
+  GameController controller;
+
+  public void start() {
+    //
+  }
 }

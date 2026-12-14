@@ -21,12 +21,9 @@ public class Board {
     for (int i = 0; i < 8; i = i + 1) {
       for (int j = 0; j < 8; j = j + 1) {
         //Jesli suma numeru kolumny i wiersza jest parzysta - pole jest czarne, jesli nie - biale
-        if ((i + j) % 2 == 0) 
-        {
+        if ((i + j) % 2 == 0) {
           fields[i][j] = new Field(Color.BLACK);
-        } 
-        else 
-        {
+        } else {
           fields[i][j] = new Field(Color.WHITE);
         }
       }
@@ -51,15 +48,21 @@ public class Board {
   }
 
   //zwracamy pole
-  public Field getField(int row, int col) 
-  {
+  public Field getField(int row, int col) {
     return fields[row][col];
   }
 
-  public void move(Color color, Move move)
-  {
+  public void move(Color color, Move move) {
     Piece piece = fields[move.getFromRow()][move.getFromCol()].getPiece();  // referencja do piece na starym polu
-    
+
+    // Jesli ruch jest biciem (skok o 2 wiersze), usuwamy zbity pion z pola
+    if (Math.abs(move.getToRow() - move.getFromRow()) == 2) {
+      int midRow = (move.getFromRow() + move.getToRow()) / 2;
+      int midCol = (move.getFromCol() + move.getToCol()) / 2;
+      fields[midRow][midCol].setPiece(null);
+    }
+
+
     fields[move.getToRow()][move.getToCol()].setPiece(piece); // przemieszczamy/ustawiamy referencje na nowym polu
     fields[move.getFromRow()][move.getFromCol()].setPiece(null);  // stare pole czyscimy
   }

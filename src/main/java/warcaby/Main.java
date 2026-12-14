@@ -7,8 +7,7 @@ public class Main {
   /**
    * Głowna metoda uruchomienia aplikacji.
    */
-  public static void main(String[] args) 
-  {
+  public static void main(String[] args) {
     Game game = new Game();
     System.out.println("Rozpoczyna: " + game.getCurrentTurn());
     System.out.println("Następny ruch wykonuje: " + game.getCurrentTurn());
