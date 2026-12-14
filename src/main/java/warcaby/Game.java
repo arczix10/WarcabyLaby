@@ -3,7 +3,8 @@ package warcaby;
 /**
  * Zarzadza przebiegiem rozgrywki i turami graczy.
  */
-public class Game {
+public class Game 
+{
   private Board board;
   private Color currentTurn;
   private boolean gameOver;
@@ -11,7 +12,8 @@ public class Game {
   /**
    * Tworzy nowa gre, inicjalizuje plansze i ustawia pierwsza ture dla bialych.
    */
-  public Game() {
+  public Game() 
+  {
     this.board = new Board();
     this.currentTurn = Color.WHITE;
     this.gameOver = false;
@@ -20,21 +22,24 @@ public class Game {
   /**
    * Zwraca obiekt aktualnej planszy.
    */
-  public Board getBoard() {
+  public Board getBoard() 
+  {
     return board;
   }
 
   /**
    * Zwraca kolor gracza, ktorego aktualnie jest tura.
    */
-  public Color getCurrentTurn() {
+  public Color getCurrentTurn() 
+  {
     return currentTurn;
   }
 
   /**
    * Przelacza ture na kolejnego gracza.
    */
-  public void switchTurn() {
+  public void switchTurn() 
+  {
     if (this.currentTurn == Color.WHITE) {
       this.currentTurn = Color.BLACK;
     } else {
