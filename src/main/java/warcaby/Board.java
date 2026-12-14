@@ -55,6 +55,14 @@ public class Board {
   public void move(Color color, Move move) {
     Piece piece = fields[move.getFromRow()][move.getFromCol()].getPiece();  // referencja do piece na starym polu
 
+    // Jesli ruch jest biciem (skok o 2 wiersze), usuwamy zbity pion z pola
+    if (Math.abs(move.getToRow() - move.getFromRow()) == 2) {
+      int midRow = (move.getFromRow() + move.getToRow()) / 2;
+      int midCol = (move.getFromCol() + move.getToCol()) / 2;
+      fields[midRow][midCol].setPiece(null);
+    }
+
+
     fields[move.getToRow()][move.getToCol()].setPiece(piece); // przemieszczamy/ustawiamy referencje na nowym polu
     fields[move.getFromRow()][move.getFromCol()].setPiece(null);  // stare pole czyscimy
   }
