@@ -1,11 +1,20 @@
 package warcaby;
 
 public class GameController {
-  Game game;
-  MoveValidator validator;
+
+  private Game game;
+  private MoveValidator validator;
+
+  public GameController() {
+    this.game = new Game();
+    this.validator = new MoveValidator();
+  }
 
   public Boolean makeMove(Move move, Color color) {
     if (validator.isValidMove(game.getBoard(), move, color)) {
+      // wykonuje ruch bicie i zmienia ture
+      game.getBoard().move(color, move);
+      game.switchTurn();
       return true;
     } else {
       return false;

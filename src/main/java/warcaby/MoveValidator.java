@@ -20,6 +20,25 @@ public class MoveValidator {
       return false;
     }
 
+    /*
+     * Bicie pojedyncze,przeskok o 2 pola po przekatnej
+     * do przodu lub do tylu. Sprawdzamy czy po srodku stoi pion przeciwnika
+     * i czy pole docelowe za nim jest puste.
+     */
+    if (Math.abs(move.getToRow() - move.getFromRow()) == 2
+            && Math.abs(move.getToCol() - move.getFromCol()) == 2) {
+      int midRow = (move.getFromRow() + move.getToRow()) / 2;
+      int midCol = (move.getFromCol() + move.getToCol()) / 2;
+      Piece midPiece = board.getField(midRow, midCol).getPiece();
+
+      if (midPiece != null
+              && midPiece.getColor() != color
+              && board.getField(move.getToRow(), move.getToCol()).getPiece() == null) {
+        return true;
+      }
+    }
+
+
     if (color == Color.WHITE) {
       return ((move.getFromRow() + 1 == move.getToRow()) &&
               (Math.abs(move.getToCol() - move.getFromCol()) == 1) &&
