@@ -6,7 +6,7 @@ public class Move {
   private final int toRow;
   private final int toCol;
 
-  Move(int fromCol, int fromRow, int toCol, int toRow) {
+  public Move(int fromCol, int fromRow, int toRow, int toCol) {
     this.fromRow = fromRow;
     this.fromCol = fromCol;
     this.toRow = toRow;

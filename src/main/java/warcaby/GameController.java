@@ -11,13 +11,16 @@ public class GameController {
   }
 
   public Boolean makeMove(Move move, Color color) {
-    if (validator.isValidMove(game.getBoard(), move, color)) {
-      // wykonuje ruch bicie i zmienia ture
-      game.getBoard().move(color, move);
-      game.switchTurn();
-      return true;
-    } else {
-      return false;
+    if (color != game.getCurrentTurn()) {
+    return false;
     }
+      if (validator.isValidMove(game.getBoard(), move, color)) {
+        // wykonuje ruch bicie i zmienia ture
+        game.getBoard().move(color, move);
+        game.switchTurn();
+        return true;
+      } else {
+        return false;
+      }
   }
 }
