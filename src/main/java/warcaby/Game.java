@@ -4,9 +4,9 @@ package warcaby;
  * Zarzadza przebiegiem rozgrywki i turami graczy.
  */
 public class Game {
-  private Board board;
+  private final Board board;
   private Color currentTurn;
-  private boolean gameOver;
+  private boolean gameOver = false;
 
   /**
    * Tworzy nowa gre, inicjalizuje plansze i ustawia pierwsza ture dla bialych.
@@ -40,5 +40,10 @@ public class Game {
     } else {
       this.currentTurn = Color.WHITE;
     }
+  }
+
+  public boolean isGameOver()
+  {
+    return gameOver;
   }
 }

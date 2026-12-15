@@ -3,7 +3,8 @@ package warcaby;
 /**
  * Reprezentuje pojedyncze pole na planszy.
  */
-public class Field {
+public class Field 
+{
   private final Color color;
   private Piece piece = null;
 
