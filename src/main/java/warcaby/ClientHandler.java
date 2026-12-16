@@ -22,6 +22,7 @@ public class ClientHandler implements Runnable {
 
   public void run() {
     sendMessage("Polaczono! Twoj kolor: " + playerColor);
+    // Nasluchujemy w petli na kazdy ruch wpisany przez gracza w konsoli
     while (in.hasNextLine()) {
       String text = in.nextLine();
       server.handleMove(text, playerColor, this);
