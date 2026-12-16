@@ -70,6 +70,13 @@ public class GameServer {
     int toCol = text.charAt(2) - 'A';
     int toRow = Character.getNumericValue(text.charAt(3));
 
+    // Sprawdzamy czy podane pole miesci sie na planszy 8x8
+    if (fromCol < 0 || fromCol > 7 || fromRow < 0 || fromRow > 7
+            || toCol < 0 || toCol > 7 || toRow < 0 || toRow > 7) {
+      sender.sendMessage("Pole poza plansza, Uzyj liter A-H oraz cyfr 0-7.");
+      return;
+    }
+
     Move move = new Move(fromCol, fromRow, toCol, toRow);
     // Sprawdzamy ruch na serwerze - jesli jest git, wysylamy info do obu graczy
     if (controller.makeMove(move, color)) {
