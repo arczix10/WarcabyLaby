@@ -20,6 +20,7 @@ public class GameController {
 
   public Boolean makeMove(Move move, Color color) {
     if (color != game.getCurrentTurn()) {
+      System.out.println("zly kolor");
       return false;
     }
     if (validator.isValidMove(game.getBoard(), move, color)) {
@@ -28,6 +29,7 @@ public class GameController {
       game.switchTurn();
       return true;
     } else {
+      System.out.println("zly ruch");
       return false;
     }
   }
