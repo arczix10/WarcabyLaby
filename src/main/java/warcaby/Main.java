@@ -30,7 +30,7 @@ public class Main {
       GameServer gameServer = new GameServer();
       //Kiedy zakladamy gre tworzymy automatycznie server potrzebujemy watku poniewaz
       //metoda accept() blokuje dzialanie programu az nie polaczy sie uzytkownik,
-      // wowczas program sie
+      //wowczas program sie
       //zawiesi bo chcemy polaczyc sie z tego urzadzenia ktore serwer utworzylo
       Thread serverThread = new Thread(() -> {
         try {
@@ -46,7 +46,8 @@ public class Main {
       try {
         gameClient.connect("localhost", 5000);
         gameClient.receiveMessage();
-        while (true) {
+
+        while (gameClient.isGameRunning()) {
           String ruch = scanner.nextLine();
           gameClient.sendMove(ruch);
         }
@@ -65,7 +66,7 @@ public class Main {
         try {
           client.connect(ip, 5000);
           client.receiveMessage();
-          while (true) {
+          while (client.isGameRunning()) {
             String ruch = scanner.nextLine();
             client.sendMove(ruch);
           }

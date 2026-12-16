@@ -20,16 +20,15 @@ public class GameController {
 
   public Boolean makeMove(Move move, Color color) {
     if (color != game.getCurrentTurn()) {
-      System.out.println("zly kolor");
       return false;
     }
-    if (validator.isValidMove(game.getBoard(), move, color)) {
+    if (validator.isValidMove(game.getBoard(), move, color)) 
+    {
       // wykonuje ruch bicie i zmienia ture
       game.getBoard().move(color, move);
       game.switchTurn();
       return true;
     } else {
-      System.out.println("zly ruch");
       return false;
     }
   }
