@@ -5,10 +5,21 @@ import java.io.PrintWriter;
 import java.net.Socket;
 import java.util.Scanner;
 
+/**
+ * Reprezentuje klienta gry laczacego sie z serwerem.
+ */
+
 public class GameClient {
   Socket socket;
   PrintWriter out;
   Scanner in;
+
+  /**
+   * Nawiazuje polaczenie z serwerem gry.
+   *
+   * @param ip   adres IP serwera.
+   * @param port numer portu serwera.
+   */
 
   public void connect(String ip, int port) throws IOException {
     socket = new Socket(ip, port);
@@ -20,6 +31,10 @@ public class GameClient {
   public void sendMove(String text) {
     out.println(text);
   }
+
+  /**
+   * Uruchamia watek odbierajacy i wyswietlajacy komunikaty z serwera.
+   */
 
   public void receiveMessage() {
     // Odpalamy osobny watek do odbierania wiadomosci z serwera,

@@ -29,10 +29,10 @@ public class Main {
     if (choice.equals("1")) {
       GameServer gameServer = new GameServer();
       //Kiedy zakladamy gre tworzymy automatycznie server potrzebujemy watku poniewaz
-      //metoda accept() blokuje dzialanie programu az nie polaczy sie uzytkownik, wowczas program sie
+      //metoda accept() blokuje dzialanie programu az nie polaczy sie uzytkownik,
+      // wowczas program sie
       //zawiesi bo chcemy polaczyc sie z tego urzadzenia ktore serwer utworzylo
-      Thread serverThread = new Thread(() ->
-      {
+      Thread serverThread = new Thread(() -> {
         try {
           gameServer.start();
         } catch (IOException e) {

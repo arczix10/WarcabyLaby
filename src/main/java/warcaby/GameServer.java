@@ -1,8 +1,12 @@
 package warcaby;
 
+import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.io.IOException;
+
+/**
+ * Serwer gry zarzadzajacy polaczeniami graczy i przebiegiem partii.
+ */
 
 public class GameServer {
   private GameController controller;
@@ -10,6 +14,10 @@ public class GameServer {
   private ClientHandler player1;
   private ClientHandler player2;
   private boolean gameRunning = false;
+
+  /**
+   * Uruchamia serwer, oczekuje na dwoch graczy i rozpoczyna gre.
+   */
 
   public void start() throws IOException {
     serverSocket = new ServerSocket(5000);
@@ -40,6 +48,14 @@ public class GameServer {
       }
     }
   }
+
+  /**
+   * Przetwarza tekstowy ruch gracza i rozsyła wynik do obu klientow.
+   *
+   * @param text   ruch wpisany przez gracza.
+   * @param color  kolor gracza wykonujacego ruch.
+   * @param sender watek klienta wysylajacego ruch.
+   */
 
   public void handleMove(String text, Color color, ClientHandler sender) {
     // Usuwamy myslnik i zmienamy na duza litere, np. z "a1-b1" robi "A1B1"
