@@ -34,8 +34,8 @@ public class GameServer {
 
     new Thread(player1).start();
     new Thread(player2).start();
-    controller.getGame().getBoard().printBoard();
-
+    player1.sendMessage(controller.getGame().getBoard().printBoard());
+    player2.sendMessage(controller.getGame().getBoard().printBoard());
   }
 
   
@@ -115,12 +115,12 @@ public class GameServer {
         player2.socket.close();
         serverSocket.close();
     } 
-    
+
     catch (IOException e) 
     {
         e.printStackTrace();
     }
 
     System.out.println("Gra zostala zakonczona!");
-}
+  }
 }
