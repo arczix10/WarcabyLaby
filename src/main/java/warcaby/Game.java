@@ -42,8 +42,7 @@ public class Game {
     }
   }
 
-  public boolean isGameOver()
-  {
+  public boolean isGameOver() {
     return gameOver;
   }
 }

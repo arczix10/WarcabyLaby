@@ -52,8 +52,16 @@ public class Board {
     return fields[row][col];
   }
 
+  /**
+   * Przemieszcza pion na planszy i usuwa zbity pion w przypadku bicia.
+   *
+   * @param color kolor gracza wykonujacego ruch.
+   * @param move  wykonywany ruch.
+   */
+
   public void move(Color color, Move move) {
-    Piece piece = fields[move.getFromRow()][move.getFromCol()].getPiece();  // referencja do piece na starym polu
+    // referencja do piece na starym polu
+    Piece piece = fields[move.getFromRow()][move.getFromCol()].getPiece();
 
     // Jesli ruch jest biciem (skok o 2 wiersze), usuwamy zbity pion z pola
     if (Math.abs(move.getToRow() - move.getFromRow()) == 2) {
@@ -62,9 +70,10 @@ public class Board {
       fields[midRow][midCol].setPiece(null);
     }
 
-
-    fields[move.getToRow()][move.getToCol()].setPiece(piece); // przemieszczamy/ustawiamy referencje na nowym polu
-    fields[move.getFromRow()][move.getFromCol()].setPiece(null);  // stare pole czyscimy
+    // przemieszczamy/ustawiamy referencje na nowym polu
+    fields[move.getToRow()][move.getToCol()].setPiece(piece);
+    // stare pole czyscimy
+    fields[move.getFromRow()][move.getFromCol()].setPiece(null);
   }
 
 }
