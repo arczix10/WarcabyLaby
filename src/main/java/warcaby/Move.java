@@ -19,7 +19,7 @@ public class Move {
    * @param toRow   wiersz docelowy.
    */
 
-  public Move(int fromCol, int fromRow, int toRow, int toCol) {
+  public Move(int fromCol, int fromRow, int toCol, int toRow) {
     this.fromRow = fromRow;
     this.fromCol = fromCol;
     this.toRow = toRow;

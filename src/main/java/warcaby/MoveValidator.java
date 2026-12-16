@@ -49,11 +49,11 @@ public class MoveValidator {
 
 
     if (color == Color.WHITE) {
-      return ((move.getFromRow() + 1 == move.getToRow())
+      return ((move.getFromRow() - 1 == move.getToRow())
               && (Math.abs(move.getToCol() - move.getFromCol()) == 1)
               && (move.getToCol() < 8));
     } else {
-      return ((move.getFromRow() - 1 == move.getToRow())
+      return ((move.getFromRow() + 1 == move.getToRow())
               && (Math.abs(move.getToCol() - move.getFromCol()) == 1)
               && (move.getToCol() < 8));
     }
