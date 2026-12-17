@@ -1,6 +1,7 @@
 package warcaby;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -36,6 +37,31 @@ public class GameServer {
     new Thread(player2).start();
     player1.sendMessage(controller.getGame().getBoard().printBoard());
     player2.sendMessage(controller.getGame().getBoard().printBoard());
+
+    // Odrzucamy kolejnych graczy
+    while (!serverSocket.isClosed()) 
+    {
+    try 
+    {
+      Socket extraPlayer = serverSocket.accept();
+
+      PrintWriter out = new PrintWriter(extraPlayer.getOutputStream(), true);
+      out.println("ROOM_FULL");
+      extraPlayer.close();
+
+    } 
+
+    catch (IOException e) 
+    {
+      if (serverSocket.isClosed()) 
+      {
+          System.out.println("Serwer zostal zamkniety.");
+          break;
+      }
+
+      e.printStackTrace();
+    }
+  }
   }
 
 
