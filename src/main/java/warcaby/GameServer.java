@@ -94,17 +94,18 @@ public class GameServer {
     } else {
       sender.sendMessage("Nie mozesz wykonac takiego ruchu!");
     }
+
+    if (controller.getGame().isGameOver()) 
+    {
+      System.out.println("Jeden z graczy stracil wszystkie pionki!");
+      endGame();
+    }
   }
 
  
   //Metoda ktora konczy gre, zostanie wywolana gdy ktorys z graczy wpisze fraze "quit"
   public void endGame() 
   {
-    if (controller.getGame().isGameOver()) 
-    {
-        return;
-    }
-
     controller.getGame().setGameOver();
     player1.sendMessage("GAME_OVER");
     player2.sendMessage("GAME_OVER");

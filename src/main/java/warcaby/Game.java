@@ -52,4 +52,32 @@ public class Game {
   {
     gameOver = true;
   }
+
+  //Sprawdzamy czy dany kolor jeszcze ma pionki
+  public boolean hasPieces(Color color) 
+  {
+    for (int row = 0; row < 8; row++) 
+    {
+        for (int col = 0; col < 8; col++) 
+        {
+
+            Piece piece = board.getField(row, col).getPiece();
+
+            if (piece != null && piece.getColor() == color) 
+            {
+              return true;
+            }
+        }
+    }
+
+    return false;
+  }
+
+  //Sprawdzamy czy chociaz jeden z kolorow nie zostal wybity
+  public void checkPieces() 
+  {
+    if (!hasPieces(Color.WHITE) || !hasPieces(Color.BLACK)) {
+        gameOver = true;
+    }
+  }
 }

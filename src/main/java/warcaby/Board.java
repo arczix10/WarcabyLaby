@@ -51,17 +51,26 @@ public class Board {
   {
     StringBuilder sb = new StringBuilder();
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) 
+    {
       sb.append(i+" ");
-        for (int j = 0; j < 8; j++) {
+        for (int j = 0; j < 8; j++) 
+          {
             Field field = fields[i][j];
 
-            if (field.getPiece() == null) {
-                sb.append("- ");
-            } else if (field.getPiece().getColor() == Color.WHITE) {
-                sb.append("W ");
-            } else {
-                sb.append("B ");
+            if (field.getPiece() == null) 
+            {
+              sb.append("- ");
+            } 
+
+            else if (field.getPiece().getColor() == Color.WHITE) 
+            {
+              sb.append("W ");
+            } 
+            
+            else 
+            {
+              sb.append("B ");
             }
         }
         sb.append("\n");
