@@ -43,8 +43,26 @@ public class GameClient {
     new Thread(() -> {
       while (in.hasNextLine() && isGameRunning) {
         String message = in.nextLine();
-        if (message.equals("GAME_OVER")) {
+        if (message.equals("GAME_OVER")) 
+        {
           System.exit(0);
+        }
+
+        if (message.equals("ROOM_FULL")) 
+        {
+          System.out.println("Niestety, gra jest juz pelna! Sprobuj dolaczyc pozniej.");
+          isGameRunning = false;
+          try 
+          {
+              socket.close();
+              System.exit(0);
+          } 
+          catch (IOException e) 
+          {
+              e.printStackTrace();
+          }
+
+          return;
         }
         System.out.println(message);
       }
