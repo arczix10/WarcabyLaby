@@ -51,7 +51,7 @@ public class Game {
   }
 
   /**
-   * Sprawdzamy czy dany kolor jeszcze ma pionki
+   * Sprawdzamy czy dany kolor jeszcze ma pionki.
    */
   public boolean hasPieces(Color color) {
     for (int row = 0; row < 8; row++) {
@@ -68,7 +68,9 @@ public class Game {
     return false;
   }
 
-  //Sprawdzamy czy chociaz jeden z kolorow nie zostal wybity
+  /**
+  * Sprawdzamy czy chociaz jeden z kolorow nie zostal wybity.
+   */
   public void checkPieces() {
     if (!hasPieces(Color.WHITE) || !hasPieces(Color.BLACK)) {
       gameOver = true;

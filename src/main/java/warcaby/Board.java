@@ -48,8 +48,7 @@ public class Board {
   }
 
   /**
-   * Rysuje planszę z pionkami
-   * @return
+   * Rysuje planszę z pionkami.
    */
   public String printBoard() {
     StringBuilder sb = new StringBuilder();

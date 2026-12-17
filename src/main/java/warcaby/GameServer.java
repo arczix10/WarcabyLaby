@@ -100,7 +100,9 @@ public class GameServer {
   }
 
 
-  //Metoda ktora konczy gre, zostanie wywolana gdy ktorys z graczy wpisze fraze "quit"
+  /**
+  * Metoda ktora konczy gre, zostanie wywolana gdy ktorys z graczy wpisze fraze "quit".
+  */
   public void endGame() {
     controller.getGame().setGameOver();
     player1.sendMessage("GAME_OVER");
