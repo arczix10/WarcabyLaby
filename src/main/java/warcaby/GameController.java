@@ -6,8 +6,8 @@ package warcaby;
 
 public class GameController {
 
-  private Game game;
-  private MoveValidator validator;
+  private final Game game;
+  private final MoveValidator validator;
 
   public GameController() {
     this.game = new Game();
@@ -22,10 +22,14 @@ public class GameController {
     if (color != game.getCurrentTurn()) {
       return false;
     }
-    if (validator.isValidMove(game.getBoard(), move, color)) {
+    if (validator.isValidMove(game.getBoard(), move, color)) 
+    {
       // wykonuje ruch bicie i zmienia ture
       game.getBoard().move(color, move);
       game.switchTurn();
+
+      // Sprawdzamy, czy któryś z graczy stracił wszystkie pionki
+        game.checkPieces();
       return true;
     } else {
       return false;

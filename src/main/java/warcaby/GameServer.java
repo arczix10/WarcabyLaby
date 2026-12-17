@@ -13,7 +13,6 @@ public class GameServer {
   private ServerSocket serverSocket;
   private ClientHandler player1;
   private ClientHandler player2;
-  private boolean gameRunning = false;
 
   /**
    * Uruchamia serwer, oczekuje na dwoch graczy i rozpoczyna gre.
@@ -35,19 +34,11 @@ public class GameServer {
 
     new Thread(player1).start();
     new Thread(player2).start();
-
-    gameRunning = true;
-    this.run();
-
+    player1.sendMessage(controller.getGame().getBoard().printBoard());
+    player2.sendMessage(controller.getGame().getBoard().printBoard());
   }
 
-  private void run() {
-    while (gameRunning) {
-      if (controller.getGame().isGameOver()) {
-        gameRunning = false;
-      }
-    }
-  }
+  
 
   /**
    * Przetwarza tekstowy ruch gracza i rozsyła wynik do obu klientow.
@@ -58,12 +49,26 @@ public class GameServer {
    */
 
   public void handleMove(String text, Color color, ClientHandler sender) {
+
     // Usuwamy myslnik i zmienamy na duza litere, np. z "a1-b1" robi "A1B1"
     text = text.toUpperCase().replace("-", "");
     if (text.length() != 4) {
       sender.sendMessage("Zly format, Wpisz np. A3-B4");
       return;
     }
+
+    if(text.equals("QUIT"))
+    {
+      endGame();
+    }
+
+    if(controller.getGame().getCurrentTurn() != color)
+    {
+      sender.sendMessage("Nie twoja tura!");
+      return;
+    }
+
+
     // Zamieniamy litery kolumn na indeksy 0-7 (odejmujac 'A') oraz znaki wierszy na cyfry
     int fromCol = text.charAt(0) - 'A';
     int fromRow = Character.getNumericValue(text.charAt(1));
@@ -79,12 +84,44 @@ public class GameServer {
 
     Move move = new Move(fromCol, fromRow, toCol, toRow);
     // Sprawdzamy ruch na serwerze - jesli jest git, wysylamy info do obu graczy
-    if (controller.makeMove(move, color)) {
+    if (controller.makeMove(move, color)) 
+    {
+      String board = controller.getGame().getBoard().printBoard();
       player1.sendMessage("Gracz " + color + " ruszyl sie: " + text);
+      player1.sendMessage(board);
       player2.sendMessage("Gracz " + color + " ruszyl sie: " + text);
+      player2.sendMessage(board);
     } else {
       sender.sendMessage("Nie mozesz wykonac takiego ruchu!");
     }
+
+    if (controller.getGame().isGameOver()) 
+    {
+      System.out.println("Jeden z graczy stracil wszystkie pionki!");
+      endGame();
+    }
   }
 
+ 
+  //Metoda ktora konczy gre, zostanie wywolana gdy ktorys z graczy wpisze fraze "quit"
+  public void endGame() 
+  {
+    controller.getGame().setGameOver();
+    player1.sendMessage("GAME_OVER");
+    player2.sendMessage("GAME_OVER");
+
+    try 
+    {
+        player1.socket.close();
+        player2.socket.close();
+        serverSocket.close();
+    } 
+
+    catch (IOException e) 
+    {
+        e.printStackTrace();
+    }
+
+    System.out.println("Gra zostala zakonczona!");
+  }
 }
