@@ -41,20 +41,17 @@ public class GameClient {
     // Odpalamy osobny watek do odbierania wiadomosci z serwera,
     // zeby nie blokowac wpisywania ruchow w konsoli
     new Thread(() -> {
-      while (in.hasNextLine() && isGameRunning) 
-      {
+      while (in.hasNextLine() && isGameRunning) {
         String message = in.nextLine();
-        if(message.equals("GAME_OVER"))
-        {    
-          System.exit(0);    
+        if (message.equals("GAME_OVER")) {
+          System.exit(0);
         }
         System.out.println(message);
       }
     }).start();
   }
 
-  public boolean isGameRunning()
-  {
+  public boolean isGameRunning() {
     return isGameRunning;
   }
 }

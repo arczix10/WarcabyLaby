@@ -47,42 +47,35 @@ public class Board {
     }
   }
 
-  public String printBoard() 
-  {
+  /**
+   * Rysuje planszę z pionkami
+   * @return
+   */
+  public String printBoard() {
     StringBuilder sb = new StringBuilder();
 
-    for (int i = 0; i < 8; i++) 
-    {
-      sb.append(i+" ");
-        for (int j = 0; j < 8; j++) 
-          {
-            Field field = fields[i][j];
+    for (int i = 0; i < 8; i++) {
+      sb.append(i + " ");
+      for (int j = 0; j < 8; j++) {
+        Field field = fields[i][j];
 
-            if (field.getPiece() == null) 
-            {
-              sb.append("- ");
-            } 
-
-            else if (field.getPiece().getColor() == Color.WHITE) 
-            {
-              sb.append("W ");
-            } 
-            
-            else 
-            {
-              sb.append("B ");
-            }
+        if (field.getPiece() == null) {
+          sb.append("- ");
+        } else if (field.getPiece().getColor() == Color.WHITE) {
+          sb.append("W ");
+        } else {
+          sb.append("B ");
         }
-        sb.append("\n");
+      }
+      sb.append("\n");
     }
     sb.append("  ");
-    for(int i=0; i<8; i++)
-    {
-      sb.append((char) ('A' + i)+" ");
+    for (int i = 0; i < 8; i++) {
+      sb.append((char) ('A' + i) + " ");
     }
 
     return sb.toString();
-}
+  }
 
   //zwracamy pole
   public Field getField(int row, int col) {
@@ -100,7 +93,7 @@ public class Board {
 
     // referencja do piece na starym polu
     Piece piece = fields[move.getFromRow()][move.getFromCol()].getPiece();
-    
+
 
     // Jesli ruch jest biciem (skok o 2 wiersze), usuwamy zbity pion z pola
     if (Math.abs(move.getToRow() - move.getFromRow()) == 2) {

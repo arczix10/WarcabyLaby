@@ -11,8 +11,7 @@ public class Game {
   /**
    * Tworzy nowa gre, inicjalizuje plansze i ustawia pierwsza ture dla bialych.
    */
-  public Game() 
-  {
+  public Game() {
     this.board = new Board();
     this.currentTurn = Color.WHITE;
     this.gameOver = false;
@@ -43,41 +42,36 @@ public class Game {
     }
   }
 
-  public boolean isGameOver() 
-  {
+  public boolean isGameOver() {
     return gameOver;
   }
 
-  public void setGameOver()
-  {
+  public void setGameOver() {
     gameOver = true;
   }
 
-  //Sprawdzamy czy dany kolor jeszcze ma pionki
-  public boolean hasPieces(Color color) 
-  {
-    for (int row = 0; row < 8; row++) 
-    {
-        for (int col = 0; col < 8; col++) 
-        {
+  /**
+   * Sprawdzamy czy dany kolor jeszcze ma pionki
+   */
+  public boolean hasPieces(Color color) {
+    for (int row = 0; row < 8; row++) {
+      for (int col = 0; col < 8; col++) {
 
-            Piece piece = board.getField(row, col).getPiece();
+        Piece piece = board.getField(row, col).getPiece();
 
-            if (piece != null && piece.getColor() == color) 
-            {
-              return true;
-            }
+        if (piece != null && piece.getColor() == color) {
+          return true;
         }
+      }
     }
 
     return false;
   }
 
   //Sprawdzamy czy chociaz jeden z kolorow nie zostal wybity
-  public void checkPieces() 
-  {
+  public void checkPieces() {
     if (!hasPieces(Color.WHITE) || !hasPieces(Color.BLACK)) {
-        gameOver = true;
+      gameOver = true;
     }
   }
 }

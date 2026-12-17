@@ -31,16 +31,14 @@ public class MoveValidator {
     int toCol = move.getToCol();
 
     // Sprawdzamy granice planszy
-    if (fromRow < 0 || fromRow >= 8 ||
-        fromCol < 0 || fromCol >= 8 ||
-        toRow < 0 || toRow >= 8 ||
-        toCol < 0 || toCol >= 8) 
-    {
+    if (fromRow < 0 || fromRow >= 8
+            || fromCol < 0 || fromCol >= 8
+            || toRow < 0 || toRow >= 8
+            || toCol < 0 || toCol >= 8) {
       return false;
     }
 
-    if (piece == null || piece.getColor() != color) 
-    {
+    if (piece == null || piece.getColor() != color) {
       return false;
     }
 
@@ -52,8 +50,7 @@ public class MoveValidator {
      * do przodu lub do tylu. Sprawdzamy czy po srodku stoi pion przeciwnika
      * i czy pole docelowe za nim jest puste.
      */
-    if (Math.abs(toRow - fromRow) == 2 && Math.abs(toCol - fromCol) == 2) 
-      {
+    if (Math.abs(toRow - fromRow) == 2 && Math.abs(toCol - fromCol) == 2) {
       int midRow = (fromRow + toRow) / 2;
       int midCol = (fromCol + toCol) / 2;
       Piece midPiece = board.getField(midRow, midCol).getPiece();
@@ -62,10 +59,10 @@ public class MoveValidator {
               && midPiece.getColor() != color
               && board.getField(move.getToRow(), move.getToCol()).getPiece() == null)
               && targetPiece == null;
-      }
+    }
 
 
-     // Zwykły ruch - pole docelowe musi być puste
+    // Zwykły ruch - pole docelowe musi być puste
     if (targetPiece != null) {
       return false;
     }
@@ -73,12 +70,10 @@ public class MoveValidator {
     // Kierunek ruchu
     if (color == Color.WHITE) {
       return fromRow - 1 == toRow
-          && Math.abs(toCol - fromCol) == 1;
-    } 
-    else 
-    {
+              && Math.abs(toCol - fromCol) == 1;
+    } else {
       return fromRow + 1 == toRow
-          && Math.abs(toCol - fromCol) == 1;
+              && Math.abs(toCol - fromCol) == 1;
     }
   }
 }
