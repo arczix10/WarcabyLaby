@@ -6,26 +6,27 @@ classDiagram
         BLACK
     }
 
-    class Piece {
+     class Piece {
         -Color color
         +Piece(Color color)
         +getColor() Color
     }
 
     class Field {
-        -int row
-        -int column
+        -Color color
         -Piece piece
-        +Field(int row, int column)
+        +Field(Color color)
         +getPiece() Piece
         +setPiece(Piece piece) void
-        +isEmpty() boolean
+        +getColor() Color
     }
 
     class Board {
         -Field[][] fields
         +Board()
+        +printBoard() String
         +getField(int row, int col) Field
+        +move(Color color, Move move) void
         -initializeFields() void
         -initializePieces() void
     }
@@ -46,6 +47,10 @@ classDiagram
         +getBoard() Board
         +getCurrentTurn() Color
         +switchTurn() void
+        +isGameOver() boolean
+        +setGameOver() void
+        +hasPieces(Color color) boolean
+        +checkGameOver() void
     }
 
     class MoveValidator {
@@ -55,12 +60,19 @@ classDiagram
     class GameController {
         -Game game
         -MoveValidator validator
-        +makeMove(Move, Color) boolean
+        +GameController()
+        +makeMove(Move, Color) Boolean
+        +getGame() Game
     }
 
     class GameServer {
         -GameController controller
+        -ServerSocket serverSocket
+        -ClientHandler player1
+        -ClientHandler player2
         +start() void
+        +handleMove(String text, Color color, ClientHandler sender) void
+        +endGame() void
     }
 
     class ClientHandler {
@@ -88,4 +100,5 @@ classDiagram
     GameServer --> GameController : przekazuje ruchy
     GameServer "1" o-- "2" ClientHandler : obsługuje
     GameClient ..> Move : wysyła
+    ClientHandler --> GameServer : przekazuje ruchy
 ```
