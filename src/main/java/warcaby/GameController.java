@@ -22,14 +22,13 @@ public class GameController {
     if (color != game.getCurrentTurn()) {
       return false;
     }
-    if (validator.isValidMove(game.getBoard(), move, color)) 
-    {
+    if (validator.isValidMove(game.getBoard(), move, color)) {
       // wykonuje ruch bicie i zmienia ture
       game.getBoard().move(color, move);
       game.switchTurn();
 
       // Sprawdzamy, czy któryś z graczy stracił wszystkie pionki
-        game.checkPieces();
+      game.checkPieces();
       return true;
     } else {
       return false;
